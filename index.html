@@ -341,15 +341,17 @@
             text-overflow: ellipsis;
         }
 
-        .etc-badge {
+        .etc-item-arrow {
             flex-shrink: 0;
-            font-size: 0.72rem;
-            letter-spacing: 0.04em;
-            padding: 0.2rem 0.5rem;
-            border-radius: 999px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 1.1rem;
             color: var(--gold-accent);
-            opacity: 0.85;
+            opacity: 0.7;
+            transition: transform 0.25s ease;
+        }
+
+        .etc-item:hover .etc-item-arrow {
+            transform: translateX(3px);
+            opacity: 1;
         }
 
         .etc-empty {
@@ -481,7 +483,7 @@
         <div class="ornament">✦ ✦ ✦</div>
     </div>
     <script>
-        const APP_VERSION = '2026.12.07.02';
+        const APP_VERSION = '2026.12.07.03';
         if (typeof window !== 'undefined' && localStorage.getItem('v_cache') !== APP_VERSION) {
             localStorage.clear();
             localStorage.setItem('v_cache', APP_VERSION);
@@ -489,52 +491,52 @@
         }
 
         const ETC_SITES = [
-            { name: 'AI', url: 'https://ai.elvisiongroup.com', host: 'Vercel • CF' },
-            { name: 'Aisyah', url: 'https://aisyah.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Assistant', url: 'https://assistant.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Autochat', url: 'https://autochat.elvisiongroup.com', host: 'Vercel • CF' },
-            { name: 'Capital', url: 'https://capital.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Cleopatra Magnet', url: 'https://cleopatramagnet.com', host: 'Cloudflare' },
-            { name: 'Cleopatra (Chris)', url: 'https://chris.cleopatramagnet.com', host: 'Cloudflare' },
-            { name: 'Command', url: 'https://command.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Company', url: 'https://company.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Coparenting', url: 'https://coparenting.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Deepfaith', url: 'https://deepfaith.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Diet', url: 'https://diet.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Dreamhome', url: 'https://dreamhome.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Drelf', url: 'https://drelf.id', host: 'Vercel • CF' },
-            { name: 'eL Royale Jewelry', url: 'https://jewelry.elvisiongroup.com', host: 'Vercel • CF' },
-            { name: 'eL Royale Parfum', url: 'https://elroyaleparfum.com', host: 'Vercel • CF' },
-            { name: 'EO', url: 'https://eo.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Fit Factor Herbal', url: 'https://fitfactorherbal.elvisiongroup.com', host: 'Vercel • CF' },
-            { name: 'Fix', url: 'https://fix.elvisiongroup.com', host: 'Cloudflare' },
-            { name: 'Focus', url: 'https://focus.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Global', url: 'https://global.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Hideaway', url: 'https://hideaway.elvisiongroup.com', host: 'Vercel' },
-            { name: 'HungryLater', url: 'https://hungrylater.com', host: 'Vercel • CF' },
-            { name: 'Indorelax', url: 'https://indorelax.com', host: 'Cloudflare' },
-            { name: 'Intelel', url: 'https://intelel.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Magestic Pet', url: 'https://magesticpet.pages.dev', host: 'Cloudflare' },
-            { name: 'Nusantara', url: 'https://nusantara.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Pesantren (Atsaqofah)', url: 'https://atsaqofah.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Pet Care', url: 'https://petcare.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Photo', url: 'https://photo.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Pici', url: 'https://pici.elvisiongroup.com', host: 'Cloudflare' },
-            { name: 'Rental', url: 'https://rental.elvisiongroup.com', host: 'Vercel' },
-            { name: 'RO13 / RO33', url: 'https://ro33.org', host: 'Cloudflare' },
-            { name: 'Saham', url: 'https://saham.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Server', url: 'https://server.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Sesi', url: 'https://sesi.elvisiongroup.com', host: 'Cloudflare' },
-            { name: 'Shopauto', url: 'https://shopauto.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Spa', url: 'https://spa.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Tax', url: 'https://tax.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Trading', url: 'https://trading.elvisiongroup.com', host: 'Vercel' },
-            { name: 'Uang Panas', url: 'https://uangpanas.elvisiongroup.com', host: 'Cloudflare' },
-            { name: 'UMKM', url: 'https://umkm.elvisiongroup.com', host: 'Vercel • CF' },
-            { name: 'Umroh eL Vision', url: 'https://umroh.elvisiongroup.com', host: 'Vercel' },
-            { name: 'US', url: 'https://us.elvisiongroup.com', host: 'Vercel' },
-            { name: 'VIP', url: 'https://vip.elvisiongroup.com', host: 'Cloudflare' },
-            { name: 'Wallet', url: 'https://wallet.elvisiongroup.com', host: 'Vercel' }
+            { name: 'AI', url: 'https://ai.elvisiongroup.com' },
+            { name: 'Aisyah', url: 'https://aisyah.elvisiongroup.com' },
+            { name: 'Assistant', url: 'https://assistant.elvisiongroup.com' },
+            { name: 'Autochat', url: 'https://autochat.elvisiongroup.com' },
+            { name: 'Capital', url: 'https://capital.elvisiongroup.com' },
+            { name: 'Cleopatra Magnet', url: 'https://cleopatramagnet.com' },
+            { name: 'Cleopatra (Chris)', url: 'https://chris.cleopatramagnet.com' },
+            { name: 'Command', url: 'https://command.elvisiongroup.com' },
+            { name: 'Company', url: 'https://company.elvisiongroup.com' },
+            { name: 'Coparenting', url: 'https://coparenting.elvisiongroup.com' },
+            { name: 'Deepfaith', url: 'https://deepfaith.elvisiongroup.com' },
+            { name: 'Diet', url: 'https://diet.elvisiongroup.com' },
+            { name: 'Dreamhome', url: 'https://dreamhome.elvisiongroup.com' },
+            { name: 'Drelf', url: 'https://drelf.id' },
+            { name: 'eL Royale Jewelry', url: 'https://jewelry.elvisiongroup.com' },
+            { name: 'eL Royale Parfum', url: 'https://elroyaleparfum.com' },
+            { name: 'EO', url: 'https://eo.elvisiongroup.com' },
+            { name: 'Fit Factor Herbal', url: 'https://fitfactorherbal.elvisiongroup.com' },
+            { name: 'Fix', url: 'https://fix.elvisiongroup.com' },
+            { name: 'Focus', url: 'https://focus.elvisiongroup.com' },
+            { name: 'Global', url: 'https://global.elvisiongroup.com' },
+            { name: 'Hideaway', url: 'https://hideaway.elvisiongroup.com' },
+            { name: 'HungryLater', url: 'https://hungrylater.com' },
+            { name: 'Indorelax', url: 'https://indorelax.com' },
+            { name: 'Intelel', url: 'https://intelel.elvisiongroup.com' },
+            { name: 'Magestic Pet', url: 'https://magesticpet.pages.dev' },
+            { name: 'Nusantara', url: 'https://nusantara.elvisiongroup.com' },
+            { name: 'Pesantren (Atsaqofah)', url: 'https://atsaqofah.elvisiongroup.com' },
+            { name: 'Pet Care', url: 'https://petcare.elvisiongroup.com' },
+            { name: 'Photo', url: 'https://photo.elvisiongroup.com' },
+            { name: 'Pici', url: 'https://pici.elvisiongroup.com' },
+            { name: 'Rental', url: 'https://rental.elvisiongroup.com' },
+            { name: 'RO13 / RO33', url: 'https://ro33.org' },
+            { name: 'Saham', url: 'https://saham.elvisiongroup.com' },
+            { name: 'Server', url: 'https://server.elvisiongroup.com' },
+            { name: 'Sesi', url: 'https://sesi.elvisiongroup.com' },
+            { name: 'Shopauto', url: 'https://shopauto.elvisiongroup.com' },
+            { name: 'Spa', url: 'https://spa.elvisiongroup.com' },
+            { name: 'Tax', url: 'https://tax.elvisiongroup.com' },
+            { name: 'Trading', url: 'https://trading.elvisiongroup.com' },
+            { name: 'Uang Panas', url: 'https://uangpanas.elvisiongroup.com' },
+            { name: 'UMKM', url: 'https://umkm.elvisiongroup.com' },
+            { name: 'Umroh eL Vision', url: 'https://umroh.elvisiongroup.com' },
+            { name: 'US', url: 'https://us.elvisiongroup.com' },
+            { name: 'VIP', url: 'https://vip.elvisiongroup.com' },
+            { name: 'Wallet', url: 'https://wallet.elvisiongroup.com' }
         ];
 
         const etcToggle = document.getElementById('etcToggle');
@@ -550,8 +552,7 @@
             const q = query.trim().toLowerCase();
             const filtered = ETC_SITES.filter(s =>
                 s.name.toLowerCase().includes(q) ||
-                s.url.toLowerCase().includes(q) ||
-                s.host.toLowerCase().includes(q)
+                s.url.toLowerCase().includes(q)
             );
 
             etcList.innerHTML = '';
@@ -568,11 +569,10 @@
                         <div class="etc-item-name"></div>
                         <div class="etc-item-url"></div>
                     </div>
-                    <span class="etc-badge"></span>
+                    <span class="etc-item-arrow">→</span>
                 `;
                 a.querySelector('.etc-item-name').textContent = site.name;
                 a.querySelector('.etc-item-url').textContent = site.url.replace(/^https?:\/\//, '');
-                a.querySelector('.etc-badge').textContent = site.host;
                 etcList.appendChild(a);
             }
         }
