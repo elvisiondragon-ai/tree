@@ -214,6 +214,153 @@
             letter-spacing: 1rem;
         }
 
+        /* Etc Dropdown */
+        .etc-section {
+            margin-top: 0.25rem;
+        }
+
+        .etc-toggle {
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            display: block;
+        }
+
+        .etc-toggle .arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .etc-toggle[aria-expanded="true"] {
+            border-color: var(--gold-accent);
+            background: rgba(244, 237, 228, 0.1);
+        }
+
+        .etc-toggle[aria-expanded="true"] .arrow {
+            transform: rotate(180deg);
+        }
+
+        .etc-dropdown {
+            display: none;
+            margin-top: 0.75rem;
+            background: rgba(26, 22, 18, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 1rem;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .etc-dropdown.open {
+            display: block;
+        }
+
+        .etc-search {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 0.75rem;
+            background: rgba(244, 237, 228, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 8px;
+            color: var(--soft-cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .etc-search::placeholder {
+            color: rgba(244, 237, 228, 0.45);
+        }
+
+        .etc-search:focus {
+            border-color: var(--gold-accent);
+        }
+
+        .etc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        .etc-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .etc-list::-webkit-scrollbar-track {
+            background: rgba(244, 237, 228, 0.03);
+            border-radius: 4px;
+        }
+
+        .etc-list::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 4px;
+        }
+
+        .etc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.75rem 0.9rem;
+            border-radius: 8px;
+            background: rgba(244, 237, 228, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.14);
+            text-decoration: none;
+            color: var(--soft-cream);
+            transition: all 0.25s ease;
+        }
+
+        .etc-item:hover {
+            border-color: var(--gold-accent);
+            background: rgba(244, 237, 228, 0.1);
+            transform: translateX(4px);
+        }
+
+        .etc-item-info {
+            min-width: 0;
+        }
+
+        .etc-item-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--gold-accent);
+        }
+
+        .etc-item-url {
+            font-size: 0.85rem;
+            color: var(--soft-cream);
+            opacity: 0.65;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .etc-badge {
+            flex-shrink: 0;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-accent);
+            opacity: 0.85;
+        }
+
+        .etc-empty {
+            text-align: center;
+            padding: 1rem;
+            color: var(--soft-cream);
+            opacity: 0.6;
+            font-size: 0.95rem;
+            display: none;
+        }
+
         @media (max-width: 600px) {
             .logo {
                 font-size: 2rem;
@@ -314,18 +461,135 @@
                 <div class="link-url">app.elvisiongroup.com</div>
             </a>
 
+            <div class="etc-section">
+                <button type="button" class="link-card etc-toggle" id="etcToggle" aria-expanded="false" aria-controls="etcDropdown">
+                    <div class="link-title">
+                        <span>Etc</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="link-url" id="etcSubtitle">All Other Websites</div>
+                </button>
+                <div class="etc-dropdown" id="etcDropdown">
+                    <input type="text" class="etc-search" id="etcSearch" placeholder="Search website..." aria-label="Search website">
+                    <div class="etc-list" id="etcList"></div>
+                    <div class="etc-empty" id="etcEmpty">No matching websites found.</div>
+                </div>
+            </div>
 
         </div>
 
         <div class="ornament">✦ ✦ ✦</div>
     </div>
     <script>
-        const APP_VERSION = '2026.03.10.01';
+        const APP_VERSION = '2026.12.07.01';
         if (typeof window !== 'undefined' && localStorage.getItem('v_cache') !== APP_VERSION) {
             localStorage.clear();
             localStorage.setItem('v_cache', APP_VERSION);
             window.location.reload();
         }
+
+        const ETC_SITES = [
+            { name: 'AI', url: 'https://ai.elvisiongroup.com', host: 'Vercel • CF' },
+            { name: 'Aisyah', url: 'https://aisyah-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Assistant', url: 'https://assistant-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Autochat', url: 'https://autochat.elvisiongroup.com', host: 'Vercel • CF' },
+            { name: 'Capital', url: 'https://capital-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Cleopatra Magnet', url: 'https://cleopatramagnet.com', host: 'Cloudflare' },
+            { name: 'Cleopatra (Chris)', url: 'https://chris.cleopatramagnet.com', host: 'Cloudflare' },
+            { name: 'Command', url: 'https://command-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Company', url: 'https://company.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Coparenting', url: 'https://coparenting-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Deepfaith', url: 'https://deepfaith-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Diet', url: 'https://diet-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Dreamhome', url: 'https://dreamhome.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Drelf', url: 'https://drelf.id', host: 'Vercel • CF' },
+            { name: 'eL Royale Jewelry', url: 'https://jewelry.elvisiongroup.com', host: 'Vercel • CF' },
+            { name: 'eL Royale Parfum', url: 'https://elroyaleparfum.com', host: 'Vercel • CF' },
+            { name: 'EO', url: 'https://eo.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Fit Factor Herbal', url: 'https://fitfactorherbal-el-visions-projects.vercel.app', host: 'Vercel • CF' },
+            { name: 'Fix', url: 'https://fix.elvisiongroup.com', host: 'Cloudflare' },
+            { name: 'Focus', url: 'https://focus-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Global', url: 'https://global.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Hideaway', url: 'https://hideaway.elvisiongroup.com', host: 'Vercel' },
+            { name: 'HungryLater', url: 'https://hungrylater.com', host: 'Vercel • CF' },
+            { name: 'Indorelax', url: 'https://indorelax.com', host: 'Cloudflare' },
+            { name: 'Intelel', url: 'https://intelel-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Magestic Pet', url: 'https://magesticpet.pages.dev', host: 'Cloudflare' },
+            { name: 'Nusantara', url: 'https://nusantara.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Pesantren (Atsaqofah)', url: 'https://atsaqofah.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Pet Care', url: 'https://petcare.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Photo', url: 'https://photo-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Pici', url: 'https://pici.elvisiongroup.com', host: 'Cloudflare' },
+            { name: 'Rental', url: 'https://rental.elvisiongroup.com', host: 'Vercel' },
+            { name: 'RO13 / RO33', url: 'https://ro33.org', host: 'Cloudflare' },
+            { name: 'Saham', url: 'https://saham-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Server', url: 'https://server-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'Sesi', url: 'https://sesi.elvisiongroup.com', host: 'Cloudflare' },
+            { name: 'Shopauto', url: 'https://shopauto.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Spa', url: 'https://spa.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Tax', url: 'https://tax.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Trading', url: 'https://trading.elvisiongroup.com', host: 'Vercel' },
+            { name: 'Uang Panas', url: 'https://uangpanas.elvisiongroup.com', host: 'Cloudflare' },
+            { name: 'UMKM', url: 'https://umkm.elvisiongroup.com', host: 'Vercel • CF' },
+            { name: 'Umroh eL Vision', url: 'https://umroh.elvisiongroup.com', host: 'Vercel' },
+            { name: 'US', url: 'https://us-el-visions-projects.vercel.app', host: 'Vercel' },
+            { name: 'VIP', url: 'https://vip.elvisiongroup.com', host: 'Cloudflare' },
+            { name: 'Wallet', url: 'https://wallet.elvisiongroup.com', host: 'Vercel' }
+        ];
+
+        const etcToggle = document.getElementById('etcToggle');
+        const etcDropdown = document.getElementById('etcDropdown');
+        const etcSubtitle = document.getElementById('etcSubtitle');
+        const etcSearch = document.getElementById('etcSearch');
+        const etcList = document.getElementById('etcList');
+        const etcEmpty = document.getElementById('etcEmpty');
+
+        etcSubtitle.textContent = `All Other Websites (${ETC_SITES.length})`;
+
+        function renderEtcList(query = '') {
+            const q = query.trim().toLowerCase();
+            const filtered = ETC_SITES.filter(s =>
+                s.name.toLowerCase().includes(q) ||
+                s.url.toLowerCase().includes(q) ||
+                s.host.toLowerCase().includes(q)
+            );
+
+            etcList.innerHTML = '';
+            etcEmpty.style.display = filtered.length ? 'none' : 'block';
+
+            for (const site of filtered) {
+                const a = document.createElement('a');
+                a.href = site.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'etc-item';
+                a.innerHTML = `
+                    <div class="etc-item-info">
+                        <div class="etc-item-name"></div>
+                        <div class="etc-item-url"></div>
+                    </div>
+                    <span class="etc-badge"></span>
+                `;
+                a.querySelector('.etc-item-name').textContent = site.name;
+                a.querySelector('.etc-item-url').textContent = site.url.replace(/^https?:\/\//, '');
+                a.querySelector('.etc-badge').textContent = site.host;
+                etcList.appendChild(a);
+            }
+        }
+
+        etcToggle.addEventListener('click', () => {
+            const isOpen = etcDropdown.classList.toggle('open');
+            etcToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                etcSearch.focus();
+            }
+        });
+
+        etcSearch.addEventListener('input', (e) => {
+            renderEtcList(e.target.value);
+        });
+
+        renderEtcList();
     </script>
 </body>
 </html>
